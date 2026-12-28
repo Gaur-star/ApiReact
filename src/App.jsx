@@ -1,4 +1,4 @@
-import { React, useEffect, useState } from "react";
+import  React, { useEffect, useState } from "react";
 
 function App(){
 const[student, setStudent] = useState([]);
@@ -15,6 +15,32 @@ const getstudent = async()=>{
 };
 
 useEffect( () => { getstudent(); }, []);
+
+// POST API
+const addSudent = async(e) => {
+  e.preventDefault();
+
+  const response = await fetch("https://jsonplaceholder.typicode.com/users",{
+    method:"POST",
+    headers:{
+      "Content-Type":"application/json"
+    },
+    body:JSON.stringify({ name, email })
+  });
+
+  const data = await response.json();
+  setStudent([ ...student, data]);
+  setName();
+  setEmail();
+}
+
+
+// DELETE API
+
+const 
+
+
+
 
 
 }

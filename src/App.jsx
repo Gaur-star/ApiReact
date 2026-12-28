@@ -2,8 +2,8 @@ import  React, { useEffect, useState } from "react";
 
 function App(){
 const[student, setStudent] = useState([]);
-const[name, setName] = useState([]);
-const[email, setEmail] = useState([]);
+const[name, setName] = useState("");
+const[email, setEmail] = useState("");
 
 // GET API
 // https://jsonplaceholder.typicode.com/users
@@ -17,7 +17,7 @@ const getstudent = async()=>{
 useEffect( () => { getstudent(); }, []);
 
 // POST API
-const addSudent = async(e) => {
+const addStudent = async(e) => {
   e.preventDefault();
 
   const response = await fetch("https://jsonplaceholder.typicode.com/users",{
@@ -29,9 +29,9 @@ const addSudent = async(e) => {
   });
 
   const data = await response.json();
-  setStudent([ ...student, data]);
-  setName();
-  setEmail();
+  setStudent((prev) => [ ...prev, data]);
+  setName("");
+  setEmail("");
 }
 
 
@@ -41,7 +41,7 @@ const deleteStudent = async(id) => {
   await fetch(`https://jsonplaceholder.typicode.com/users/${id}`,
     {method:"DELETE"}
   );
-  setStudent(student.filter(
+  setStudent((prev)=>prev.filter(
     (s) => s.id !== id
   ));
 }
@@ -85,7 +85,7 @@ return(
               <td>{student.name}</td>
               <td>{student.email}</td>
               <td>
-                <button onclick={ () => deleteStudent(student.id) } >Delete</button>          
+                <button onClick={ () => deleteStudent(student.id) } >Delete</button>          
               </td>
             </tr>
           ))};

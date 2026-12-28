@@ -37,7 +37,62 @@ const addSudent = async(e) => {
 
 // DELETE API
 
-const 
+const deleteStudent = async(id) => {
+  await fetch(`https://jsonplaceholder.typicode.com/users/${id}`,
+    {method:"DELETE"}
+  );
+  setStudent(student.filter(
+    (s) => s.id !== id
+  ));
+}
+
+return(
+  <div style={{padding:"30px"}}>
+    <h1>Student Management</h1>
+
+    <form onSubmit={addStudent}>
+      <input 
+      type="text"
+      placeholder="Student Name"
+      value={name}
+      onChange={(e)=>setName(e.target.value)}
+      required
+      />
+      <input 
+      type="email"
+      placeholder="Student Email"
+      value={email}
+      onChange={(e)=>setEmail(e.target.value)}
+      required
+      />
+      <button type="submit">Add Student</button>
+    </form>
+
+    <h2>Student Lists</h2>
+    <table border="1" cellPadding="10">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+          { student.map( (student)=>(
+            <tr key={student.id} >
+              <td>{student.id}</td>
+              <td>{student.name}</td>
+              <td>{student.email}</td>
+              <td>
+                <button onclick={ () => deleteStudent(student.id) } >Delete</button>          
+              </td>
+            </tr>
+          ))};
+      </tbody>
+    </table>
+  </div>
+);
 
 
 

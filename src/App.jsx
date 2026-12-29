@@ -41,6 +41,7 @@ const deleteStudent = async(id) => {
   await fetch(`https://jsonplaceholder.typicode.com/users/${id}`,
     {method:"DELETE"}
   );
+  
   setStudent((prev)=>prev.filter(
     (s) => s.id !== id
   ));
